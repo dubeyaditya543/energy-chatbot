@@ -1,6 +1,19 @@
 // FILE: server.js
 require("dotenv").config();
 
+const https = require('https');
+
+const keepAlive = () => {
+  https.get('https://your-app-name.onrender.com', (res) => {
+    console.log(`Keep-alive ping: ${res.statusCode}`);
+  }).on('error', (err) => {
+    console.error('Keep-alive error:', err.message);
+  });
+};
+
+// Ping every 10 minutes
+setInterval(keepAlive, 10 * 60 * 1000);
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
